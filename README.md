@@ -40,6 +40,8 @@ What you get back:
 >
 > **Why:** This is the exact call from framework 4 (naive first): "Could you get by with just a naive matcher? And when the naive matcher fails, why does it fail?" You're pre-launch, so you can't name a failure mode yet, you're guessing at one. Weakest point: this assumes your matcher's eventual failures will be ranking problems an LLM would fix.
 >
+> **What Mike would do:** Ship the rule-based matcher this week behind a log line that records every match decision, then read the first 50 real placements and mark the ones that look wrong. That marked list is your eval, and whether a re-ranker is even the fix falls out of it. Real failures name the next build; a re-ranker before that is a guess with latency.
+>
 > **He'd ask you:** When the naive matcher fails, why does it fail? What do you wanna see tomorrow that the rule-based matcher alone won't give you?
 >
 > **Next:** Launch with the rule-based matcher, log every match decision, and only look at a re-ranker once you have a real, described failure pattern.
